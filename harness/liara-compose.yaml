@@ -31,6 +31,6 @@ apps:
 databases:
   - type: postgres
     id: main
-    version: '15.4'
+    version: '15.20'
     bundlePlanID: standard
     planID: small-g2

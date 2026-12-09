@@ -1,0 +1,51 @@
+apps:
+  - id: outline
+    name: Outline
+    image: registry.c2.liara.ir/one-click-apps/outline:1.13.0
+    bundlePlanID: standard
+    planID: small-g2
+
+    disks:
+      - name: data
+        mountTo: /var/lib/outline/data
+        size: 10
+        maxSize: 5
+  
+    port: 3000
+    envs:
+      
+      NODE_ENV: "production"
+      URL: "https://$APP_NAME.liara.run"
+
+      SECRET_KEY: "80376ea4d2d08132011881a484b69cd55ed548bc5e3864df5fdc10668f495db1" # replace with output of `openssl rand -hex 32`
+      UTILS_SECRET: "4ca0e863c4cf2f5101e5ef92530fc942afeb38074b4ca97fc2147039ffe3b067" # replace with output of `openssl rand -hex 32`
+
+      DEFAULT_LANGUAGE: "en_US"
+
+      DATABASE_URL: "postgres://$DB_main_USER:$DB_main_PASSWORD@$DB_main_HOST:$DB_main_PORT/postgres"
+      REDIS_URL: "redis://:$DB_base_PASSWORD@$DB_base_HOST:$DB_base_PORT"
+
+      FILE_STORAGE: "local"
+      FILE_STORAGE_LOCAL_ROOT_DIR: "/var/lib/outline/data"
+      FILE_STORAGE_UPLOAD_MAX_SIZE: "262144000"
+      
+      FORCE_HTTPS: "true"
+      DEBUG: "http"
+      LOG_LEVEL: "info"
+
+
+      PGSSLMODE: "disable"
+
+databases:
+  - type: postgres
+    id: main
+    version: '15.20'
+    bundlePlanID: standard
+    planID: small-g2
+
+  - type: redis
+    id: base
+    version: '7.2.3'
+    bundlePlanID: standard
+    planID: small-g2
+  

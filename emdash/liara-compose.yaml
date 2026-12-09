@@ -1,0 +1,23 @@
+apps:
+  - id: "emdash"
+    name: "Emdash CMS"
+    image: "registry.c2.liara.ir/one-click-apps/emdash-cms:v1.3.1-liara-smtp"
+    bundlePlanID: "standard"
+    planID: "small-g2"
+
+    disks:
+    - name: data
+      mountTo: /app/data
+      size: 50
+      maxSize: 5
+
+
+    port: 4321
+    envs:
+      EMDASH_SITE_URL: "https://$APP_NAME.liara.run"
+      EMDASH_ENCRYPTION_KEY: "emdash_enc_v1_fVud9cKXH06lpGn2UMApQEAs051LHmzqt0kNNbqj9jg"
+      HOST: "0.0.0.0"
+      PORT: "4321"
+
+
+
